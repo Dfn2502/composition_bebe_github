@@ -1,0 +1,258 @@
+interface Ropa {
+    var nombre: String
+    var puesta: Boolean
+    var descripcion: String?
+
+    fun poner(): Boolean {
+        if (puesta) return false
+        puesta = true
+        return true
+    }
+
+    fun quitar(): Boolean {
+        if (!puesta) return false
+        puesta = false
+        return true
+    }
+}
+interface Ropero {
+    var prendas: MutableList<Ropa>
+
+    fun poner_prenda(nombre: String): Boolean {
+        for (prenda in prendas) {
+            if (prenda.nombre == nombre) {
+                return prenda.poner()
+            }
+        }
+        return false
+    }
+
+    fun agregar_prenda(prenda: Ropa) {
+        prendas.add(prenda)
+    }
+
+    fun descripcion_prenda(): String {
+        var lista = "${prendas.size}: "
+        for (prenda in prendas) {
+            lista = "$lista, ${prenda.nombre}"
+        }
+        return lista
+    }
+}
+
+interface Habilidad {
+    var nombre: String
+    var activo: Boolean
+    var descripcion: String?
+    
+    fun activar(): Boolean{
+        if (activo){
+            return false
+        }
+        
+        else{
+            activo = true
+            return true
+        }
+    }
+    
+    fun desactivar(): Boolean{
+        if (!activo){
+            return false
+        }
+        else {
+            activo = false
+            return true
+        }
+    }
+}
+
+interface Juguetes {
+    var nombre: String
+    var usando: Boolean
+    var descripcion: String?
+
+    fun usar(): Boolean {
+        if (usando) return false
+        usando = true
+        return true
+    }
+
+    fun guardar(): Boolean {
+        if (!usando) return false
+        usando = false
+        return true
+    }
+}
+
+interface CajaDeJuguetes {
+    var juguetes: MutableList<Juguete>
+
+    fun usar_juguete(nombre: String): Boolean {
+        for (juguete in juguetes) {
+            if (juguete.nombre == nombre) {
+                return juguete.usar()
+            }
+        }
+        return false
+    }
+
+    fun agregar_juguete(juguete: Juguete) {
+        juguetes.add(juguete)
+    }
+
+    fun descripcion_juguete(): String {
+        var lista = "${juguetes.size}: "
+        for (juguete in juguetes) {
+            lista = "$lista, ${juguete.nombre}"
+        }
+        return lista
+    }
+}
+
+interface Comida {
+    var nombre: String
+    var consumida: Boolean
+    var descripcion: String?
+
+    fun comer(): Boolean {
+        if (consumida) return false
+        consumida = true
+        return true
+    }
+
+    fun guardar(): Boolean {
+        if (!consumida) return false
+        consumida = false
+        return true
+    }
+}
+
+interface Menu {
+    var comidas: MutableList<Comida>
+
+    fun comer_comida(nombre: String): Boolean {
+        for (comida in comidas) {
+            if (comida.nombre == nombre) {
+                return comida.comer()
+            }
+        }
+        return false
+    }
+
+    fun agregar_comida(comida: Comida) {
+        comidas.add(comida)
+    }
+
+    fun descripcion_comidas(): String {
+        var lista = "${comidas.size}: "
+        for (comida in comidas) {
+            lista = "$lista, ${comida.nombre}"
+        }
+        return lista
+    }
+}
+
+class ComidaBebe(
+    override var nombre: String,
+    override var consumida: Boolean = false,
+    override var descripcion: String? = null
+) : Comida
+
+interface Habilidades{
+    var capacidades: MutableList<Habilidad>
+    
+    fun activar_capacidad(nombre: String): Boolean{
+        for(capacidad in capacidades){
+            if(capacidad.nombre == nombre){
+                return capacidad.activar()
+            }
+            
+        }
+        
+        return false
+    }
+    
+    fun agregar_capacidad(capacidad_nueva: Habilidad){
+        capacidades.add(capacidad_nueva)
+    }
+    
+    fun descripcion(): String{
+        var lista_de_capacidades = "${capacidades.size}: "
+        
+        for(capacidad in capacidades){
+            lista_de_capacidades = "${lista_de_capacidades}, ${capacidad.nombre}"
+        }
+        
+        return lista_de_capacidades
+    }
+}
+
+class SuperPoder(
+    override var nombre: String,
+    override var activo: Boolean,
+    override var descripcion: String?
+): Habilidad {}
+
+
+class Prenda(
+    override var nombre: String,
+    override var puesta: Boolean,
+    override var descripcion: String?
+) : Ropa
+
+class Juguete(
+    override var nombre: String,
+    override var usando: Boolean = false,
+    override var descripcion: String? = null
+) : Juguetes
+
+class Bebe(): Habilidades, Ropero, CajaDeJuguetes, Menu{ 
+    override var capacidades: MutableList<Habilidad> = mutableListOf()
+    override var prendas: MutableList<Ropa> = mutableListOf()
+    override var juguetes: MutableList<Juguete> = mutableListOf()
+    override var comidas: MutableList<Comida> = mutableListOf()
+}
+
+
+class Zorro(): Habilidades{ 
+    override var capacidades: MutableList<Habilidad> = mutableListOf()
+    
+}
+
+
+
+fun main(){
+    val poder = SuperPoder("Rayos Laser", true, "Una entidad con rayos laser")
+    val poder_2 = SuperPoder("Volar", true, "La habilidad de volar")
+    val poder_3 = SuperPoder("SuperFuerza", true, "La capacidad de tener mucha fuerza")
+    val pijama = Prenda("Pijama", false, "Es una pijamita")
+    val woody = Juguete("Woody", false, "Es woody de Toy Story")
+    val elote = ComidaBebe("Elote", false, "Pochoclo")
+    
+    val bebe = Bebe()
+    val zorito_de_firefox = Zorro()
+    
+    bebe.agregar_capacidad(poder)
+    bebe.agregar_capacidad(poder_2)
+    bebe.agregar_capacidad(poder_3)
+    
+    bebe.activar_capacidad(poder.nombre)
+    
+    bebe.agregar_prenda(pijama)
+    bebe.agregar_juguete(woody)
+    bebe.agregar_comida(elote)
+    
+    zorito_de_firefox.agregar_capacidad(poder)
+    zorito_de_firefox.agregar_capacidad(poder_2)
+    zorito_de_firefox.agregar_capacidad(poder_3)
+    
+    
+    
+    println("Los poderes del bebe son ${bebe.descripcion()}")
+    println("La prenda que el bebe porta es ${bebe.descripcion_prenda()}")
+    println("El bebe tiene los juguetes: ${bebe.descripcion_juguete()}")
+    println("Los poderes del zorro son ${zorito_de_firefox.descripcion()}")
+    println("El bebe tiene la comida ${bebe.descripcion_comidas()}")
+    
+}
